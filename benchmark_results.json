@@ -1,0 +1,86 @@
+{
+  "phases": {
+    "preprocessing": {
+      "time_seconds": 0.1096,
+      "memory_current_mb": 0.99,
+      "memory_peak_mb": 1.83,
+      "details": {
+        "segments_detected": 433,
+        "segments_after_merge": 11,
+        "polylines": 10,
+        "openings": 10
+      }
+    },
+    "room_detection": {
+      "time_seconds": 0.0286,
+      "memory_current_mb": 2.58,
+      "memory_peak_mb": 9.44,
+      "details": {
+        "rooms_detected": 0,
+        "room_types": {}
+      }
+    },
+    "3d_generation": {
+      "time_seconds": 0.1489,
+      "memory_current_mb": 2.06,
+      "memory_peak_mb": 3.45,
+      "details": {
+        "wall_segments": 35,
+        "vertices": 288,
+        "faces": 432,
+        "bounds_min": [
+          0.040000000000000036,
+          0.16000000000000014,
+          -0.05
+        ],
+        "bounds_max": [
+          13.3,
+          6.59,
+          3.0
+        ]
+      }
+    }
+  },
+  "accuracy": {
+    "image_size_px": [
+      1347,
+      668
+    ],
+    "total_wall_length_px": 5918.7,
+    "num_wall_segments": 11,
+    "num_endpoints": 22,
+    "wall_length_statistics": {
+      "mean": 538.1,
+      "std": 528.0,
+      "min": 45.3,
+      "max": 1425.1,
+      "skewness": 0.655
+    },
+    "junction_proximity": {
+      "mean_nearest_px": 83.08,
+      "std_nearest_px": 81.12,
+      "min_nearest_px": 6.0,
+      "max_nearest_px": 320.35
+    },
+    "wall_coverage_ratio": 1.4687,
+    "structural_regularity_pct": 92.4,
+    "spatial_fidelity_pct": 93.1,
+    "detected_aspect_ratio": 2.1557,
+    "image_aspect_ratio": 2.0165,
+    "dimensional_accuracy_pct": 92.7
+  },
+  "memory": {},
+  "summary": {
+    "total_pipeline_time_seconds": 1.5712,
+    "estimated_manual_time_hours": 2.65,
+    "manual_estimate_breakdown": {
+      "num_walls": 11,
+      "num_rooms": 0,
+      "num_openings": 10,
+      "formula": "walls * 0.15 + rooms * 0.3 + openings * 0.1"
+    },
+    "automated_time_hours": 0.000436,
+    "speedup_factor": 6071.7,
+    "time_reduction_pct": 100.0
+  }
+}

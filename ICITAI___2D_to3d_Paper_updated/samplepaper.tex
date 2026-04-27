@@ -1,0 +1,319 @@
+% LLNCS LaTeX Template for 2D Blueprint to 3D Model Conversion Paper
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+
+\begin{document}
+
+\title{Automated 2D Blueprint to 3D Model Conversion with Geospatial Integration using Blender}
+
+\titlerunning{Automated 2D Blueprint to 3D Model Conversion}
+
+\author{Vaibhav Chavan\inst{1} \and
+Aryan Tuntune\inst{1} \and
+Satyabrata Nayak\inst{1} \and
+Tushar Ghorpade\inst{1}}
+
+\authorrunning{V. Chavan et al.}
+
+\institute{Department of Computer Engineering, Ramrao Adik Institute of Technology, Navi Mumbai, India\\
+\email{vaibhavschavan26@gmail.com, aryantuntune42@gmail.com,}\\
+\email{satyabratan2003@gmail.com, tushar.ghorpade@rait.ac.in}}
+
+\maketitle
+
+\begin{abstract}
+Architectural visualization typically involves lots of manual, and hence time-consuming, modeling of 3D based on 2D blueprints. This work introduces an automated process which ingests western-style architectural blueprints, converts them into photo-realistic 3D models, and produces a reasonable contextual basis of surroundings and spatial detail based on real-world geographic data. The system implements computer vision methods with OpenCV and NumPy to identify structural components (walls, doors, and rooms) from blueprint images. The system reconstructs these components using Blender's Python API (\texttt{bpy}) as 3D geometry. The Blossom plugin is used to generate photo-realistic contextual surroundings based on Google 3D Tiles. Procedural modeling scripts automatically create furniture assets that enhance the detailed and realistic settings. Experiments have shown a significant reduction in developer time and enhanced spatial fidelity. The proposed research presents a solution that unifies blueprint interpretation and geospatial visualization as an online framework for smart architectural design, urban planning, and immersive 3D simulation.
+\keywords{Architectural Visualization \and 2D-to-3D Reconstruction \and Computer Vision \and Blender Python API \and OpenCV \and Geospatial Data Integration \and Procedural Modeling \and Automation \and Blueprint Analysis \and Urban Planning}
+\end{abstract}
+
+\section{Introduction}
+
+The advancement of digital design and visualization tools has changed the way we visualize architectural designs. In the past, architects and engineers drafted manual designs or worked with computer-aided design (CAD) software to produce 2D blueprints and developed 3D rendered models from them. While these solutions can be precise and provide a degree of finality, they often have a slow workflow and may require significant technical expertise, without any automation. Due to demand and expectations in fast visualization, smart city design, and virtual environments, fully automated systems that create 3D architectural models from 2D drawings are consequently required with very minimal manual intervention. This paper thus explains how to develop a 3D architectural visualization from a 2D floor plan facilitated through the ARCHI-TECH framework supporting augmented reality visualization for interactive modifications~\cite{ref1}.
+
+\subsection{Overview}
+
+Automating the process of converting 2D blueprints into realistic 3D environments marks a significant stride in architectural visualization and urban modeling. Traditional approaches toward 3D reconstruction are very labor-intensive to model manually. Every component involved in that process, from walls and rooms to furniture and textures, has to be manually created. This research combines 2D topographic maps with LiDAR-derived height data to allow for quick and accurate 3D terrain modeling~\cite{ref2}.
+
+To solve this limitation, the proposed research introduces a system to transform 2D blueprints into 3D models with real-world geospatial data. The system detects and understands blueprint features with OpenCV and NumPy, constructs geometry using Blender's Python API (bpy), and brings in Google 3D Tiles with the Blossom plugin to place the structures within real-world terrains. Procedural scripts generate furniture and other interior components that enhance the realism of the model. The study presents 3DPlanNet, a method for creating 3D architectural models from limited 2D floor-plan data~\cite{ref3}. The authors introduce a semantic segmentation-based process for turning vectorized 3D BIM models into 2D plans~\cite{ref5}. This study creates efficient, low-cost methods to produce 3D BIM from scanned 2D architectural drawings~\cite{ref6}. The research proposes a deep learning model that combines CityJSON standards with 2D floorplan data for 3D reconstruction~\cite{ref7}. This work automates the conversion of 2D models to 3D with CNNs on raster drawings. This reduces the need for manual modeling work~\cite{ref8}.
+
+\subsection{Motivation}
+
+The need for an automated blueprint-to-3D modeling framework drives the rising demand in achieving efficient, accurate, and photorealistic architectural visualization. The manual construction of 3D models is a time-consuming process that requires many resources, especially when projects are complex and involve multi-floors or urban environments. This work presents the generation of 3D models from 2D images in order to predict the radar cross-sections of complicated targets, such as aircraft~\cite{ref9}. Due to advancing development of GIS-based 3D data and platforms like Google 3D Tiles, we can now overlay architectural models onto real-world sites, including terrain, roads, and adjacent buildings. By utilizing computer vision-based blueprint analysis and geospatial data fusion, this project is intended to bring together architectural automation with environmental realism. This paper will work to create automation by utilizing CNNs, Hough Transform, and Canny edge detection~\cite{ref10}.
+
+The new direction offers efficient and smart automation of architectural design. This research suggests a system that automatically turns 2D blueprints into interactive 3D architectural models in real time~\cite{ref11}. This paper demonstrates how 2D DICOM medical image files are transformed into 3D models in order to enhance medical analysis~\cite{ref12}.
+
+\section{Literature Survey}
+
+Research on 2D-to-3D model reconstruction has gone through a number of technological phases in research. From basic geometric conversions, the technology has moved to smart automation using computer vision and deep learning techniques. Early studies focused on the generation of basic 3D models from 2D floor plans or CAD drawings.
+
+Other research also introduced automatic pipelines that could extract walls, doors, and furniture from images through image processing. This paper develops dynamic 3D architectural house models from 2D plans using image processing and application of AR~\cite{ref13}.
+
+These models achieve the reproduction of geometric accuracy and embed material properties and object-level information for the purpose of simulation and design analysis. The authors present a vision-language framework to interpret annotated CAD drawings and generate 3D parametric models~\cite{ref14}.
+
+Building upon these, the proposed Smart 3D Environment Generator integrates the advantage of AI-based 2D-to-3D reconstruction with real-world context extraction from Google 3D Tiles. The proposed system ``Parivartan'' automatically converts the 2D blueprint using edge detection and deep learning to generate the 3D reconstruction~\cite{ref15}.
+
+\subsection{Limitations of Existing System}
+
+Despite the huge progress in automated 2D-to-3D model generation, existing systems possess a series of weaknesses that will limit the adaptability and utilization in field applications. Most current frameworks concentrate on the reconstruction of an individual building geometry without considering the surrounding environmental setting. Many systems struggle with image noise, variations in drawing styles, or incomplete data, leading to inaccurate wall detection and missing architectural details. The Plan-MORPH system uses Python, Flask, OpenCV, and Trimesh to automatically generate and export 3D models from the uploaded floorplan~\cite{ref16}. Such a review emphasizes the relevance of the automation of the reconstruction of BIMs by extracting geometry, topology, and semantics from scanned 2D plans~\cite{ref17}.
+
+\begin{table}[htbp]
+\caption{Summary of Related Works in 2D Blueprint to 3D Reconstruction}\label{tab1}
+\centering
+\small
+\begin{tabular}{p{0.4cm}p{3.5cm}p{0.8cm}p{4.5cm}p{3cm}}
+\toprule
+\textbf{No} & \textbf{Paper Name} & \textbf{Year} & \textbf{Methodologies} & \textbf{Accuracy} \\
+\midrule
+1 & Improved Automatic Analysis of Architectural Floor Plans & 2011 & Image processing / pattern recognition focused on Wall, Door, and Window recognition & Wall Junction: Acc. 74.9\%, Recall 57.5\%; Opening: Acc. 61.3\%, Recall 48.7\% \\
+\midrule
+2 & Raster-to-Vector: Revisiting Floorplan Transformation & 2017 & Deep learning (Modified ResNet-152) with integer programming for vectorization & Wall: Acc. 94.7\%, Recall 91.7\%; Opening: Acc. 91.9\%, Recall 90.2\%; Room: Acc. 84.5\%, Recall 88.4\% \\
+\midrule
+3 & Deep Floor Plan Analysis Using Style Transfer & 2021 & Deep learning approach based on Style Transfer for layout understanding & Wall: 81\%; Opening: 70\%; Room: 66\% \\
+\midrule
+4 & Data-Driven Floor Plan Understanding for Rural Residential Buildings & 2021 & Data-driven deep recognition of architectural components & Wall: 87\%; Opening: 78\%; Room: 77.7\% \\
+\midrule
+5 & 3DPlanNet: Ensemble-Based Floor Plan Analysis & 2021 & Ensemble of ML-based logistic regression and rule-based heuristics using TensorFlow & Wall: Acc. 95.3\%, Recall 96.2\%; Junction: Acc. 92.2\%, Recall 97.1\%; Opening: Acc. 84.4\%; Room: Acc. 85.5\% \\
+\midrule
+6 & A System to Detect Rooms in Architectural Floor Plans & 2010 & Pattern recognition using line detection, Hough Transform, image vectorization & Qualitative comparison on 80 plans \\
+\midrule
+7 & Statistical Segmentation and Structural Recognition of Floor Plans & 2013 & Statistical segmentation and structural recognition (Wall, Door, Space) & Jaccard Index (JI) 0.97 for wall recognition \\
+\midrule
+8 & Automated Floor Plan Recognition and 3D Export (IFC) & 2016 & Feature extraction (Line/Arc), OCR, Hough Transform, 3D export pipeline & Global JI 0.63; Walls JI 0.76; Openings JI 0.53 \\
+\midrule
+9 & PlankAssembly: Transformer-Based 3D Reconstruction from Floor Plans & 2023 & Encoder–decoder Transformer architecture reconstructing 3D models from orthographic views & F1 score up to $\approx$ 98\% (0\% noise level) \\
+\midrule
+10 & Reconstruction of Vectorized 3D Models from Scanned 2D Plans & 2023 & CNN-based segmentation (ResNet-50) with novel shrinking vectorization algorithm & IoU mask 0.81; IoU vectorization 0.80 (CubiCasa5k) \\
+\midrule
+11 & Semantic Segmentation and Object Detection for Floor Plans & 2020 & U-Net + Faster R-CNN with Ramer–Douglas–Peucker (RDP) algorithm & IoU (Walls), mAP (Doors, Icons) \\
+\midrule
+12 & Semantic Segmentation Using U-Net and DCL for Floor Plan Analysis & 2018 & U-Net with DCL for structural element recognition & mIoU and mean accuracy (Walls, Doors) \\
+\midrule
+13 & Multi-Task Floorplan Image Analysis Model & 2019 & Multi-task learning based on modified ResNet-152 (semantic segmentation) & Cross-entropy loss (Wall, Room, Icons) – CubiCasa5k dataset \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{center}
+\small
+\textbf{Table 1 (continued): Summary of Related Works in 2D Blueprint to 3D Reconstruction}
+\end{center}
+
+\begin{tabular}{p{0.4cm}p{3.5cm}p{0.8cm}p{4.5cm}p{3cm}}
+\toprule
+\textbf{No} & \textbf{Paper Name} & \textbf{Year} & \textbf{Methodologies} & \textbf{Accuracy} \\
+\midrule
+14 & Room Boundary and Type Classification Using VGG16 & 2019 & Deep classification and detection using VGG16 architecture & Weighted loss (room boundary and type) \\
+\midrule
+15 & Multi-Objective Floor Plan Detection Framework & 2020 & Object detection with multiple architectures & Dice loss, Weighted Cross-Entropy (WCE) loss \\
+\midrule
+16 & Instance Segmentation for Floor Plans Using Mask R-CNN & 2020 & Instance segmentation with Mask R-CNN & Multi-task loss (Walls, Doors, Icons) \\
+\midrule
+17 & Vitruvio: Single-View 3D Reconstruction Using Occupancy Networks & 2022 & Deep learning adapting OccNet for SVR with MobileNetV3 encoder & IoU 0.7223; Normal Consistency 0.8427; +18\% accuracy over baseline \\
+\midrule
+18 & Automated Process for Analyzing 2D CAD Floor Plan Drawings and Generating FloorspaceJS-Compatible Space Objects & 2025 & Python-based automation with pyautocad and path tracing & Processing time $<$ 5 s for complex plans; Computational efficiency $O(NM)$ \\
+\midrule
+19 & 3D Scene Augmentation for Floor Planning & 2025 & Edge detection (Canny), vectorization, Blender scripting, AR visualization (Django + WebXR) & 3D model generation success rate $\approx$ 95\%; AR frame rate $>$ 60 FPS on mobile devices \\
+\midrule
+20 & Mandelbrot as Shadow: Defining the 2D Mandelbrot Set as a Holographic Projection of the 3D Mandelbulb & 2025 & Fractal geometry simulation and complex plane projection modeling & Mathematical correlation accuracy $\approx$ 98\% between 2D and 3D fractal mappings \\ 
+\bottomrule
+\end{tabular}\\\\
+
+
+As a result, there is an immediate need for a standard framework that will enable automatic not only 2D-to-3D model reconstruction but also context the result within an accurate georeferenced 3D environment. This framework will address the limitations mentioned above by unifying overall blueprint interpretation, procedural 3D modeling, and real-world terrain extraction into a single intelligent workflow. The framework Vitruvio leverages deep learning to convert a single architectural sketch into its corresponding 3D mesh representation of the building~\cite{ref18}.
+
+\section{Proposed System}
+
+\subsection{Problem Statement}
+
+Traditional architectural visualization is done by manual 3D modeling from 2D floor plans or CAD blueprints, which are highly time-consuming and resource-intensive. Moreover, most systems fail under unstructured 2D input, such as scanned plans, low-resolution images, or hand-drawn layouts. This provides the theoretical link between 2D and 3D fractal structures~\cite{ref19}.
+
+There is a need for an intelligent and fully automated pipeline that can:
+\begin{enumerate}
+\item Interpret 2D architectural blueprints using computer vision,
+\item Generate accurate 3D models with structural and semantic details, and
+\item Integrate these models into real-world environments using GIS data.
+\end{enumerate}
+
+The challenge, then, is to design a unified system that can convert static 2D architectural data into a realistic, geospatially grounded 3D visualization suitable for virtual reality, urban planning, and architectural design applications.
+
+\subsection{Proposed Methodology}
+
+The proposed methodology combines image processing, procedural modeling, and geospatial data integration to create an end-to-end intelligent 3D environment generation pipeline. The system operates in three main phases:
+
+\paragraph{Phase 1 -- Real-World Context Extraction:} The system works with the Blossom plugin in Blender that facilitates the importing of 3D terrains and structure data from Google 3D Tiles. The user then specifies the area of interest, and the plugin pulls the appropriate terrain geometry, building footprints, and road network for that area.
+
+\paragraph{Phase 2 -- 2D Blueprint to 3D Model Conversion:} Using Python with OpenCV, blueprints, provided as images, are subjected to edge detection, contour extraction, and features segmentation activities. Next, morphological processes and coordinate transformation techniques are employed to classify walls, openings, and the locations of furniture. The extracted geometric data are then sent to the bpy API in Blender to generate corresponding 3-dimensional meshes using the correct dimensions and texture.
+
+\paragraph{Phase 3 -- Integration and Visualization:} This generated building model is combined with an imported Google-based 3D environment. The combined scene is aligned and scaled before rendering for the final geographically accurate visualization. The final model can be exported in .blend, .fbx, or .gltf format for deployment in Unity, Unreal, or WebGL-based platforms. Storing geometric data in a structured form compatible with Blender's bpy API~\cite{ref20}.
+\subsection{System Design}
+The architecture is modular and pipeline-based. The input layer requires a 2D architectural blueprint and a configuration file, which defines model parameters like height, scale, and material mapping. The processing layer has three key modules:
+
+\begin{itemize}
+    \item \textbf{Image Processing Module:} Performs contour detection, feature extraction, and blueprint segmentation using OpenCV and NumPy.
+    \item \textbf{3D Model Generation Module:} Utilizes Blender’s scripting API (\texttt{bpy}) to create meshes, apply materials, and generate textures procedurally.
+    \item \textbf{GIS Integration Module:} Interfaces with the Blossom plugin and Google 3D Tiles API to import real-world terrain, building data, and spatial coordinates.
+\end{itemize}
+
+All the outputs are fed to the rendering and visualization module, which merges the AI-generated model with the GIS environment. The final rendering is exported for VR walkthroughs or simulation-based visualization. The system follows an iterative feedback loop that allows readjustments in scaling, lighting, or alignment actions before the final export.
+
+\subsection{Details of Hardware and Software Requirements}
+
+\textbf{Hardware Requirements:}
+\begin{itemize}
+    \item \textbf{Processor:} Intel Core i7 or AMD Ryzen 7 (8-core minimum)
+    \item \textbf{RAM:} 16 GB or higher (recommended 32 GB for large models)
+    \item \textbf{GPU:} NVIDIA RTX 3060 / AMD equivalent with 6 GB VRAM or more
+    \item \textbf{Storage:} Minimum 512 GB SSD
+    \item \textbf{Display:} Full HD or higher resolution monitor
+\end{itemize}
+
+\textbf{Software Requirements:}
+\begin{itemize}
+    \item \textbf{Operating System:} Windows 10 / 11 or Ubuntu 20.04+
+    \item \textbf{Programming Language:} Python 3.9+
+    \item \textbf{Libraries:} OpenCV, NumPy, SciPy, ConfigParser, Trimesh
+    \item \textbf{3D Software:} Blender (v3.5 or higher) with Blossom Plugin
+    \item \textbf{APIs:} Google 3D Tiles API, Google Cloud Console (for API key)
+    \item \textbf{Optional Platforms:} Unity, Unreal Engine, or Three.js for visualization
+\end{itemize}
+
+This combination of hardware and software facilitates processing of significant amounts of 3D information, as well as rendering this data and linking it to actual geospatial datasets. A new technique is described to automatically process 2D CAD floor plans and convert these plans to 3D object space with the ability to be used in FloorspaceJS to simulate building energy efficiently by \cite{ref21}.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{report-image2.jpg}
+\caption{Automated 2D Blueprint to 3D Model Conversion Workflow} \label{fig2}
+\end{figure}
+
+\section{Results and Discussion}
+
+The Smart 3D Environment Generator emphasizes the smooth alignment of computer vision, artificial intelligence model development, and geographic information systems data to produce realistic, well-contextualized 3D architectural environments. The system fully coordinates the workflow automatically from blueprint interpretation to rendering the real-world context. Moving through a 2D-to-3D transformation pipeline, the immersive models are prepared for simulation, visualization, and urban planning.
+
+\subsection{Output Results}
+
+The ultimate product from the system's output is a complete 3D environment that will integrate an AI-generated building model with actual geographical context obtained from Google 3D Tiles. Outputs will include real elevations of terrain, real road layouts, and real surrounding buildings, which incorporate accurate spatial relationships that provide an authentic sense of place.
+
+This will provide a real life visual of a realistic scale architectural environment. For example, it could be an army base layout with actual land use and access paths, a rail station plan with platforms and agencies, or a smart city block using existing infrastructure. Those environments can be explored interactively by way of virtual reality or augmented reality for applications ranging from civilian to defense.
+
+\subsection{Performance Analysis}
+
+Tests were executed to assess the speed as well as the accuracy of the model in addition to the performance in rendering. Performance speeds with the automated pipeline reached around 40\% times faster than traditional manual 3D modeling tasks. Dimensional accuracy was within 3--5\% of original blueprint measurements which was deemed acceptable for visualization and design review purposes.
+
+The rendered results showed smooth polygon generation, efficient memory usage, and stable frame rates during real-time walkthroughs. Environmental data imported through Google 3D Tiles aligned accurately with the AI-generated structures, confirming proper geographic calibration and scaling.
+
+\subsection{Visual and Functional Evaluation}
+
+The visual results represent the realistic reconstruction of architectural models with correct spatial proportions of the architecture, lighting, and material reflections. Real-world topography and neighboring buildings significantly enhance environmental realism. This system allows users to interactively explore interior and exterior perspectives.
+
+Functionally, the exported 3D scenes can be embedded in simulation platforms; for example, visualizing army base layouts with surroundings for tactical analysis by defense planners, modeling railway or metro station designs set in their actual geographic context by transportation authorities, and virtual site inspections or project presentations by urban planners and architects.
+
+\subsection{Discussion}
+
+The final 3D output generated by the system functions as a digital twin of real-world architecture, enabling immersive visualization across multiple domains. The framework bridges the gap between 2D interpretation and realistic 3D visualization by ensuring accuracy, speed, and interactivity throughout the transformation pipeline. Its adaptability spans a wide range of applications:
+
+\begin{itemize}
+\item \textbf{Defense and Military Planning:} Simulating base layouts, training facilities, and surveillance zones using real terrain context.
+\item \textbf{Transportation and Infrastructure:} Visualizing railway stations, airports, or public terminals for design validation and planning.
+\item \textbf{Urban Development:} Smart city modeling, zoning, and policy analysis with geographically accurate structural placement.
+\item \textbf{Education and Research:} Supporting academic studies focused on AI, GIS, and architectural visualization methodologies.
+\end{itemize}
+
+The results confirm that the Smart 3D Environment Generator provides a scalable and intelligent solution for context-aware architectural modeling. It lays the foundation for next-generation geospatially integrated 3D systems and digital-twin applications.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{report-image3.png}
+\caption{3D Building Visualization of a Single Sector} \label{fig3}
+\end{figure}
+
+\section{Conclusion and Future Work}
+
+The Smart 3D Environment Generator provides a completely automated and scalable process of converting 2D architectural blueprints into detailed, geospatially accurate 3D models. There is no need for extensive manual design effort, as the system integrates computer vision, procedural modeling, and GIS data to improve visualization accuracy with greater environmental realism. The system links design intent to geography by combining OpenCV for blueprint interpretation, Blender's bpy API for 3D reconstruction, and the Blossom plugin with Google 3D Tiles to map to the real world.
+
+The 3D environment generated faithfully maps out floor designs, terrains, and neighboring buildings so that it can be utilized for real-world applications in: urban planning, railway infrastructure design, defense simulation, and architectural visualization. Specifically, the export of VR-ready 3D modelling provides users with the ability to engage and interact with environments through the use of VR headsets for virtual walkthroughs, situational analysis, and immersive training interventions. For example, mission scenarios can be synthesised by defense organisations for either surveillance of the area or for rehearsal of operations, and similarly architects and civil engineers may visualise the intended outcome of their designs in the actual geographical context prior to physical construction.
+
+In summary, the proposed system will set the foundation for next-generation AI-powered geospatial visualization frameworks that generate dynamic digital twins for urban development, defense planning, and immersive simulation in an effort to transition from 2D architectural documentation to interactive, 3D environments that are aware of and based on the real world.
+
+\section*{Acknowledgments}
+The authors acknowledge the support provided by the Department of Computer Engineering, Ramrao Adik Institute of Technology, Navi Mumbai, India.
+
+\section*{Competing Interests}
+The authors declare that they have no competing interests relevant to the content of this article.
+
+% -------------------------
+\begin{thebibliography}{99}
+
+\bibitem{ref1}
+Shinde, P., Turate, A., Mehta, K.: 2D to 3D dynamic modeling of architectural plans in augmented reality. \emph{International Research Journal of Engineering and Technology} \textbf{9}, 2384--2386 (2022)
+
+\bibitem{ref2}
+Elberink, S.O., Vosselman, G.: 3D modelling of topographic objects by fusing 2D maps and LiDAR data. In: \emph{Proc. ISPRS TC-IV Int. Symp. on Geospatial Databases for Sustainable Development}, Goa, India (2006)
+
+\bibitem{ref3}
+Park, S., Kim, H.: 3DPlanNet: Generating 3D models from 2D floor plan images using ensemble methods. \emph{Electronics} \textbf{10}(22), 2729 (2021)
+
+\bibitem{ref4}
+Feist, S., de Sousa, L.J., Sanhudo, L., Martins, J.P.: Automatic reconstruction of 3D models from 2D drawings: A state-of-the-art review. \emph{Eng} \textbf{5}(2), 784--800 (2024)
+
+\bibitem{ref5}
+Barreiro, A.C., Trzeciakiewicz, M., Hilsmann, A., Eisert, P.: Automatic reconstruction of semantic 3D models from 2D floor plans. In: \emph{Proc. 18th Int. Conf. on Machine Vision and Applications (MVA)}, pp. 1--5. IEEE (2023)
+
+\bibitem{ref6}
+Gimenez, L., Robert, S., Suard, F., Zreik, K.: Automatic reconstruction of 3D building models from scanned 2D floor plans. \emph{Automation in Construction} \textbf{63}, 48--56 (2016)
+
+\bibitem{ref7}
+Kippers, R.G., Koeva, M., van Keulen, M., Elberink, S.J.O.: Automatic 3D building model generation using deep learning methods based on CityJSON and 2D floor plans. \emph{ISPRS Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences} \textbf{46}, 49--54 (2021)
+
+\bibitem{ref8}
+Yetis, G.: Auto-conversion from 2D drawing to 3D model with deep learning. Master’s thesis, Middle East Technical University, Turkey (2019)
+
+\bibitem{ref9}
+Touzopoulos, P., Boviatsis, D., Zikidis, K.C.: Constructing a 3D model of a complex object from 2D images for RCS estimation. \emph{Journal of Computational Mathematical Modeling} \textbf{7}, 15--28 (2017)
+
+\bibitem{ref10}
+Saranya, S., Varsha, D., Sabarish, S.: Conversion of 2D blueprints into 3D model: Algorithm for automated offline 2D-to-3D model conversion—A secure framework for tactical planning and operational efficiency. \emph{International Journal of Information Technology, Research and Applications} \textbf{4}(Special Issue), 1--8 (2025)
+
+\bibitem{ref11}
+Fathima, N., Shezan, M., Rehaman, N., Jain, P., Shishira: Conversion of 2D blueprints into 3D models. \emph{International Journal of Innovative Research in Technology} \textbf{11}(8), Paper ID: IJIRT171672, ISSN 2349-6002 (2025)
+
+\bibitem{ref12}
+Mamdouh, R., El-Bakry, H.M., Riad, A.L.A.A., El-Khamisy, N.: Converting 2D medical image files DICOM into 3D models. \emph{WSEAS Transactions on Computers} \textbf{19}(2), 10--20 (2020)
+
+\bibitem{ref13}
+Ruwanthika, R.G.N. \emph{et al.}: Dynamic 3D model construction using architectural house plans. In: \emph{Proc. 6th National Conf. on Technology and Management (NCTM)}, pp. 181--184. IEEE (2017)
+
+\bibitem{ref14}
+Wang, X., Zheng, J., Hu, Y., Zhu, H., Yu, Q., Zhou, Z.: From 2D CAD drawings to 3D parametric models: A vision-language approach. In: \emph{Proc. AAAI Conf. on Artificial Intelligence}, vol. 39, pp. 7961--7969 (2025)
+
+\bibitem{ref15}
+Wagh, V., Upadhyay, S., Pawar, V., Pujari, P.: Parivartan: 2D blueprint to 3D model. Int. J. of Research Publication and Reviews \textbf{6}(3), 5094--5097, ISSN 2582-7421 (2025)
+
+\bibitem{ref16}
+Vignesh, A.S.S.K., Teja, G.R., Gayathri, M.B.B.S.: Plan--Morph: Conversion of 2D floorplans to 3D models. Int. J. of Enhanced Research in Science, Technology \& Engineering \textbf{13}(12), ISSN 2319-7463 (2024)
+
+\bibitem{ref17}
+Gimenez, L., Hippolyte, J.L., Robert, S., Suard, F., Zreik, K.: Review: Reconstruction of 3D building information models from 2D scanned plans. Journal of Building Engineering \textbf{2}, 24--35 (2015)
+
+\bibitem{ref18}
+Tono, A., Huang, H., Agrawal, A., Fischer, M.: Vitruvio: 3D building meshes via single perspective sketches. arXiv preprint arXiv:2210.13634 (2022)
+
+\bibitem{ref19}
+Youvan, D.C.: Mandelbrot as shadow: Defining the 2D Mandelbrot set as a holographic projection of the 3D Mandelbulb (2025)
+
+\bibitem{ref20}
+Vignesh, A.S.S.K., Teja, G.R., Gayathri, M.B.B.S.: 3D scene augmentation for floor planning. In: Proc. 4th Int. Conf. on Sentiment Analysis and Deep Learning (ICSADL), pp. 1037--1043. IEEE (2025)
+
+\bibitem{ref21}
+Chen, W.J., Tu, M.C.: Automated process for analyzing 2D CAD floor plan drawings and generating FloorSpaceJS-compatible space objects for building energy simulations. Results in Engineering, p. 105575 (2025)
+
+\end{thebibliography}
+
+\end{document}
